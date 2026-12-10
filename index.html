@@ -532,8 +532,8 @@ function dailyWord() {
 
 const appUrl = w => location.href.split('#')[0] + '#' + w.slug;
 function shareText(w) {
-  return `Você sabe o que significa *${w.palavra.toLowerCase()}* no falar caiçara? 🎻\n\n` +
-    `Essa palavra está no *Falares Caiçaras*, dicionário construído pelos alunos da EE Sebastiana Muniz Paiva (Iguape-SP) a partir da Enciclopédia Caiçara e da escuta da comunidade. Cada palavra guarda um pedaço da memória do nosso litoral.\n\n` +
+  return `Você sabe o que significa *${w.palavra.toLowerCase()}* no falar caiçara?\n\n` +
+    `Essa palavra está no *Falares Caiçaras*, dicionário construído pelos estudantes da EE Sebastiana Muniz Paiva (Iguape-SP), orientados pelo prof. Douglas Sousa, a partir da Enciclopédia Caiçara, volume 2, e da escuta da comunidade. Cada palavra guarda saberes e memórias das comunidades caiçaras, transmitidos de geração em geração.\n\n` +
     `Descubra o significado${w.nAudios > 0 ? ' e ouça a voz de quem fala caiçara' : ''}: ${appUrl(w)}`;
 }
 
