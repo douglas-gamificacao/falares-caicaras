@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falares Caiçaras</title>
+<meta name="claude:search" content="Dicionário online de falares caiçaras com busca, navegação por letra e ficha de cada palavra com significado, classe gramatical e exemplo de uso. Reúne os verbetes da Enciclopédia Caiçara e palavras pesquisadas por alunos. Tem área de administração com login para cadastrar e corrigir palavras. No topo, um violeiro de fandango toca a viola caiçara e as palavras saem dela como música.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d2f45">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Falares Caiçaras">
+<meta property="og:title" content="Falares Caiçaras – dicionário dos falares do litoral">
+<meta property="og:description" content="Dicionário construído pelos alunos da EE Sebastiana Muniz Paiva (Iguape-SP) a partir da Enciclopédia Caiçara e das vozes da comunidade.">
+<meta property="og:image" content="icones/compartilhar.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e escolar, um dicionário de comunidade, nunca burocrático
+   IDEA: um dicionário impresso aberto num baile de fandango; verbetes em versalete
+   PICTURE: o violeiro de fandango com a viola caiçara, e as palavras saindo da viola como música
+   COLOUR and TYPE: azul-noite do baile dominante, madeira e areia de apoio, luz de lamparina em amarelo; Alegreya Sans + Alegreya
+   LAYOUT: faixa do mar com título e busca; alfabeto; lista e ficha lado a lado; empilha no celular */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1d27);--ink:light-dark(#12242d,#e8eef0);--mut:light-dark(#566a73,#9fb3bb);--sea:#0d2f45;--sea2:#0f4c6b;--sand:light-dark(#efe5d2,#1b3341);--line:light-dark(#dfe6e9,#21404f);--sun:#f2b705;--card:light-dark(#ffffff,#0f2733);--book:light-dark(#0f4c6b,#7cc3e0);--stud:light-dark(#9a4a00,#f2b705)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,input,select,textarea,.ui{font-family:"Alegreya Sans",system-ui,sans-serif}
+button,input,select,textarea{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,58px);line-height:1.02;margin:6px 0 10px;font-weight:800;letter-spacing:-.01em}
+.hero p{margin:0 0 18px;color:#d7e3ea;max-width:46ch}
+.src{font-size:14px;color:#a9c3d1}
+.plink{display:inline-flex;align-items:center;gap:12px;margin:-12px 0 26px;padding:10px 20px 10px 12px;min-height:52px;border-radius:999px;background:var(--sun);color:#12242d;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 20px rgba(242,183,5,.35);transition:transform .2s,box-shadow .2s}
+.plink:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(242,183,5,.5)}
+.plink .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0d2f45}
+.plink .ar{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+html{scroll-behavior:smooth}
+.search{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 8px 30px rgba(0,0,0,.25);margin-bottom:28px}
+.search{flex-wrap:wrap}.search input{flex:1 1 220px;border:0;padding:12px;border-radius:10px;color:#12242d;background:#fff;font-size:18px}
+.search input:focus{outline:none}
+.search select{flex:1 1 150px;min-height:44px;border:0;background:#eef3f5;border-radius:10px;padding:0 10px;color:#12242d}
+.scene{height:clamp(200px,27vw,290px);align-self:stretch;display:flex;align-items:flex-end}
+.scene svg{width:100%;height:100%;overflow:visible}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:0}.scene{order:-1;height:190px}}
+@media(max-width:600px){.search{flex-wrap:wrap}.search input{flex-basis:100%}.search select{width:100%;height:40px}}
+.wd{font:italic 600 17px "Alegreya",Georgia,serif;fill:#ffe39a;opacity:0;animation:rise 9s ease-out infinite}
+.nt{font:22px serif;fill:#f2b705;opacity:0;animation:rise 9s ease-out infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,30px)}15%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(-40px,-60px)}}
+@media (prefers-reduced-motion:reduce){.wd,.nt{opacity:.9}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="ui src">Enciclopédia Caiçara · vol. 2 · org. Antonio Carlos Diegues</div>
+      <h1>Falares Caiçaras</h1>
+      <p>As palavras do litoral passam de geração em geração, como as modas de viola do fandango. Procure uma palavra ou navegue pelas letras.</p>
+      <form class="search ui" id="fSearch" role="search">
+        <input id="q" type="search" placeholder="Procure uma palavra…" autocomplete="off" aria-label="Procurar palavra">
+        <select id="where" aria-label="Onde procurar"><option value="p">Na palavra</option><option value="all">Palavra e significado</option></select>
+      </form>
+      <a class="ui plink" href="#projeto"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="11" y="1" width="2.4" height="11" fill="#e7b77a"/><rect x="10.2" y="0" width="4" height="3" rx="1" fill="#ffe39a"/><path d="M12.2 10c-2.6 0-3.6 1.6-3.2 3.2.3 1-1 1.4-1 3.4 0 2.6 2 4.4 4.2 4.4s4.2-1.8 4.2-4.4c0-2-1.3-2.4-1-3.4.4-1.6-.6-3.2-3.2-3.2z" fill="#c98a4b"/><circle cx="12.2" cy="15.2" r="1.2" fill="#3a2010"/></g></svg></span>Conheça o projeto e o trabalho dos alunos <span class="ar" aria-hidden="true">↓</span></a>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 520 270" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.3"/></pattern>
+          <linearGradient id="wood" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#e7b77a"/><stop offset=".55" stop-color="#c98a4b"/><stop offset="1" stop-color="#8f5526"/></linearGradient>
+          <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="-40" width="600" height="270" fill="url(#net)"/>
+        <circle cx="318" cy="120" r="150" fill="url(#lamp)"/>
+        <!-- violeiro -->
+        <path d="M250 205 Q320 236 392 208 L414 270 H230Z" fill="#1c2f3a"/>
+        <path d="M284 86 Q318 74 354 86 L368 206 Q320 222 270 206Z" fill="#f1ead9"/>
+        <path d="M318 84 L310 120 L318 128 L326 120Z" fill="#d8cdb6"/>
+        <rect x="311" y="72" width="14" height="16" rx="4" fill="#8a5a3a"/>
+        <circle cx="318" cy="58" r="20" fill="#9a6440"/>
+        <path d="M296 46 Q299 16 318 14 Q337 16 340 46Z" fill="#e9c66a"/>
+        <rect x="297" y="38" width="42" height="7" fill="#7a3b1c"/>
+        <ellipse cx="318" cy="46" rx="40" ry="7.5" fill="#f2d27e"/>
+        <!-- viola caiçara -->
+        <g transform="translate(222 152) rotate(24)">
+          <rect x="-150" y="-7" width="176" height="14" fill="#6e4020"/>
+          <g stroke="#d9c39b" stroke-width="1.2"><line x1="-138" y1="-7" x2="-138" y2="7"/><line x1="-123" y1="-7" x2="-123" y2="7"/><line x1="-108" y1="-7" x2="-108" y2="7"/><line x1="-93" y1="-7" x2="-93" y2="7"/><line x1="-78" y1="-7" x2="-78" y2="7"/><line x1="-63" y1="-7" x2="-63" y2="7"/><line x1="-48" y1="-7" x2="-48" y2="7"/><line x1="-33" y1="-7" x2="-33" y2="7"/><line x1="-18" y1="-7" x2="-18" y2="7"/><line x1="-3" y1="-7" x2="-3" y2="7"/><line x1="12" y1="-7" x2="12" y2="7"/></g>
+          <path d="M-192 -11 L-150 -8 L-150 8 L-192 11 Q-198 0 -192 -11Z" fill="#5a3218"/>
+          <g fill="#f0e2c4"><circle cx="-188" cy="-13" r="3"/><circle cx="-188" cy="13" r="3"/><circle cx="-180" cy="-13" r="3"/><circle cx="-180" cy="13" r="3"/><circle cx="-172" cy="-13" r="3"/><circle cx="-172" cy="13" r="3"/><circle cx="-164" cy="-13" r="3"/><circle cx="-164" cy="13" r="3"/><circle cx="-156" cy="-13" r="3"/><circle cx="-156" cy="13" r="3"/></g>
+          <path d="M20 0 C20 -30 50 -34 70 -28 C85 -24 92 -20 100 -22 C115 -40 178 -44 184 0 C178 44 115 40 100 22 C92 20 85 24 70 28 C50 34 20 30 20 0Z" fill="url(#wood)" stroke="#5a3218" stroke-width="2.5"/>
+          <circle cx="78" cy="0" r="13" fill="#2a1609"/>
+          <circle cx="78" cy="0" r="17" fill="none" stroke="#5a3218" stroke-width="2" stroke-dasharray="3 3"/>
+          <rect x="138" y="-16" width="9" height="32" rx="2" fill="#4a2810"/>
+          <g stroke="#f7efdd" stroke-width=".9" opacity=".9"><line x1="-150" y1="-5" x2="142" y2="-5"/><line x1="-150" y1="-2.5" x2="142" y2="-2.5"/><line x1="-150" y1="0" x2="142" y2="0"/><line x1="-150" y1="2.5" x2="142" y2="2.5"/><line x1="-150" y1="5" x2="142" y2="5"/></g>
+        </g>
+        <!-- braços e mãos -->
+        <path d="M350 94 Q382 150 312 202" fill="none" stroke="#e6dcc6" stroke-width="17" stroke-linecap="round"/>
+        <path d="M288 96 Q214 158 124 106" fill="none" stroke="#e6dcc6" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="309" cy="203" r="9" fill="#9a6440"/>
+        <circle cx="118" cy="103" r="9" fill="#9a6440"/>
+        <!-- palavras que saem da viola -->
+        <text class="nt" x="268" y="92">♪</text>
+        <text class="wd" x="196" y="70" style="animation-delay:0s">fandango</text>
+        <text class="nt" x="250" y="52" style="animation-delay:1.5s">♫</text>
+        <text class="wd" x="80" y="70" style="animation-delay:3s">batido</text>
+        <text class="wd" x="200" y="26" style="animation-delay:4.5s">puxirão</text>
+        <text class="nt" x="120" y="44" style="animation-delay:6s">♪</text>
+        <text class="wd" x="40" y="34" style="animation-delay:6.8s">rabeca</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.abc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.abc .wrap{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.abc button{min-width:36px;height:40px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-weight:700;font-size:17px}
+.abc button:hover{background:var(--sand)}
+.abc button[aria-pressed=true]{background:var(--sea);color:#fff}
+.abc button:disabled{opacity:.3;cursor:default}
+.abc .filt{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.abc .filt button{font-weight:500;font-size:15px;padding:0 12px;border:1px solid var(--line)}
+@media(max-width:760px){.abc .filt{margin-left:0;width:100%}}
+@media(max-width:600px){.abc .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.abc .wrap::-webkit-scrollbar{display:none}.abc button{flex:none}.abc .filt{width:auto;flex-wrap:nowrap;margin-left:8px}}
+</style>
+<nav class="abc ui" aria-label="Letras"><div class="wrap" id="abc"></div></nav>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.count{font-size:15px;color:var(--mut);margin:0 0 10px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 10px;cursor:pointer;border-radius:8px}
+.list button:hover,.list button[aria-current=true]{background:var(--sand)}
+.list button:focus-visible{outline:3px solid var(--sun)}
+.hw{font-family:"Alegreya Sans",sans-serif;font-weight:800;font-variant:small-caps;letter-spacing:.02em;font-size:19px}
+.cl{font-style:italic;color:var(--mut);font-size:15px;margin-left:6px}
+.sn{display:block;color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-family:"Alegreya Sans",sans-serif;font-size:12px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:2px;border:1px solid currentColor}
+.tag.b{color:var(--book)}.tag.s{color:var(--stud)}
+.more{margin:14px 0;width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}
+.card{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 10px 40px rgba(11,58,83,.08)}
+.card h2{font-family:"Alegreya Sans",sans-serif;font-variant:small-caps;font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:4px 0 4px;color:var(--book);text-wrap:balance}
+.card .meta{color:var(--mut);font-size:15px}
+.card .def{font-size:19px;margin:16px 0}
+.card blockquote{margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--sun);background:var(--sand);border-radius:0 10px 10px 0;font-style:italic}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:16px 0 0}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.card .cite{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.btn.pri{background:var(--sea);border-color:var(--sea);color:#fff}
+.back{display:none}
+.empty{color:var(--mut);padding:30px 0}
+@media(max-width:860px){.main{grid-template-columns:1fr}.card{position:static}.main.detail .lcol{display:none}.main:not(.detail) .card{display:none}.back{display:inline-block;margin-bottom:10px}}
+</style>
+<main class="band"><div class="wrap main" id="main">
+  <section class="lcol" aria-label="Lista de palavras">
+    <p class="count ui" id="count">Carregando o dicionário…</p>
+    <ul class="list" id="list"></ul>
+    <button class="more ui" id="more" hidden>Mostrar mais palavras</button>
+  </section>
+  <article class="card" id="card" aria-live="polite"></article>
+</div></main>
+
+<style>
+.proj{background:var(--sand)}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:26px}
+.phead img{width:clamp(96px,12vw,140px);height:auto;border-radius:16px;background:#fff;padding:6px}
+.kick{font-size:14px;font-weight:700;color:var(--stud);margin:0 0 4px}
+.proj h2{font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.proj .lead{max-width:66ch;margin:0;font-size:17px}
+.stage{background:var(--card);border-radius:18px;padding:clamp(18px,2.6vw,30px);margin-top:22px;box-shadow:0 6px 24px rgba(13,47,69,.07)}
+.stage h3{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15;display:flex;gap:12px;align-items:center}
+.stage h3 b{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:10px;background:var(--sea);color:#fff;font-size:19px}
+.stage .sub{color:var(--stud);font-weight:700;margin:6px 0 8px 56px}
+.stage>p{max-width:72ch;margin:0 0 16px}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.proj figure{margin:0}
+.proj figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
+.proj figure.big img{aspect-ratio:16/10}
+.proj figcaption{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.35}
+.proj figcaption button{all:unset;cursor:pointer;color:var(--book);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.toapp{margin-top:18px;background:var(--sea);color:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toapp p{margin:0;max-width:62ch;color:#d7e3ea}.toapp strong{color:#ffe39a;font-size:19px;display:block;margin-bottom:4px}
+.toapp a{background:var(--sun);color:#12242d;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px}
+.credit{margin-top:22px;font-size:15px;color:var(--mut)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.big2{grid-template-columns:1fr}.stage .sub{margin-left:0}.phead{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(5,15,22,.9);display:none;place-items:center;padding:16px}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:82vh;border-radius:10px}
+.lb p{color:#fff;text-align:center;margin:10px 0 0;font-family:"Alegreya Sans",sans-serif}
+.lb button{position:absolute;top:14px;right:14px;background:#fff;border:0;border-radius:10px;height:44px;padding:0 16px;font-weight:700}
+</style>
+<section class="band proj ui" id="projeto" aria-labelledby="projT"><div class="wrap">
+  <div class="phead"><img src="fotos/espaco-caicara-2026.png" alt="Logotipo do Espaço Caiçara, 20ª edição, 2026, Escola e comunidade">
+    <div><p class="kick">Projeto Falares Caiçaras · Espaço Caiçara 2026, 20ª edição · Escola e comunidade</p>
+    <h2 id="projT">Antônio Carlos Diegues e a cultura caiçara na universidade</h2>
+    <p class="lead">Como os alunos da EE Sebastiana Muniz Paiva transformaram a pesquisa num livro, numa oficina de violas e neste dicionário. Componentes curriculares: História, Tecnologia e Língua Portuguesa.</p></div>
+  </div>
+  <article class="stage"><h3><b>01</b>Pesquisa e identidade</h3><p class="sub">A universidade e os saberes caiçaras</p><p>A <i>Enciclopédia Caiçara</i>, organizada por Antônio Carlos Diegues, reúne estudos sobre comunidades tradicionais. O volume II, <i>Falares Caiçaras</i>, de Paulo Fortes Filho, orientou a investigação de palavras e expressões locais.</p><div class="big2"><figure class="big"><img src="fotos/processo-08.jpg" alt="Consulta coletiva à coleção para conhecer os estudos sobre a cultura caiçara." loading="lazy"><figcaption>Consulta coletiva à coleção para conhecer os estudos sobre a cultura caiçara.</figcaption></figure><figure class="big"><img style="object-fit:contain;background:#d9e6ea" src="fotos/processo-01.jpg" alt="Obra de referência para a investigação dos falares locais." loading="lazy"><figcaption>Obra de referência para a investigação dos falares locais.</figcaption></figure></div><div class="g4"><figure class=""><img src="fotos/processo-06.jpg" alt="Leitura de textos e imagens sobre a comunidade." loading="lazy"><figcaption>Leitura de textos e imagens sobre a comunidade.</figcaption></figure><figure class=""><img src="fotos/processo-07.jpg" alt="Pesquisa em dupla e registro das informações." loading="lazy"><figcaption>Pesquisa em dupla e registro das informações.</figcaption></figure><figure class=""><img src="fotos/processo-05.jpg" alt="Consulta compartilhada aos livros." loading="lazy"><figcaption>Consulta compartilhada aos livros.</figcaption></figure><figure class=""><img src="fotos/processo-03.jpg" alt="Troca de informações entre estudantes." loading="lazy"><figcaption>Troca de informações entre estudantes.</figcaption></figure></div></article>
+  <article class="stage"><h3><b>02</b>Da pesquisa à criação</h3><p class="sub">A viola como suporte da memória</p><p>A viola remete à tradição do fandango caiçara. Nas oficinas, os estudantes pintaram e personalizaram miniaturas que servem de suporte para o registro dos falares pesquisados.</p><div class="big2"><figure class="big"><img src="fotos/oficina-01.jpg" alt="Oficina coletiva de preparação e pintura das miniaturas." loading="lazy"><figcaption>Oficina coletiva de preparação e pintura das miniaturas.</figcaption></figure><figure class="big"><img src="fotos/oficina-02.jpg" alt="Orientação durante a oficina e compartilhamento de materiais." loading="lazy"><figcaption>Orientação durante a oficina e compartilhamento de materiais.</figcaption></figure></div><div class="g4"><figure class=""><img src="fotos/oficina-03.jpg" alt="Aplicação de tinta e atenção aos detalhes." loading="lazy"><figcaption>Aplicação de tinta e atenção aos detalhes.</figcaption></figure><figure class=""><img src="fotos/oficina-04.jpg" alt="Preparação da superfície da viola." loading="lazy"><figcaption>Preparação da superfície da viola.</figcaption></figure><figure class=""><img src="fotos/oficina-05.jpg" alt="Escolha de cores e personalização." loading="lazy"><figcaption>Escolha de cores e personalização.</figcaption></figure><figure class=""><img src="fotos/oficina-06.jpg" alt="Acabamento antes do registro das palavras." loading="lazy"><figcaption>Acabamento antes do registro das palavras.</figcaption></figure></div></article>
+  <article class="stage"><h3><b>03</b>Dos falares à tecnologia</h3><p class="sub">Elaboração do aplicativo e preservação cultural</p><p>Os estudantes relacionaram a pesquisa bibliográfica à produção artística e participaram da elaboração deste aplicativo, que disponibiliza à comunidade as palavras e os significados dos falares caiçaras.</p><div class="g4"><figure class=""><img src="fotos/processo-02.jpg" alt="Consulta ao livro durante o registro das palavras." loading="lazy"><figcaption>Consulta ao livro durante o registro das palavras.</figcaption></figure><figure class=""><img src="fotos/processo-10.jpg" alt="Miniatura com um dos falares pesquisados: " loading="lazy"><figcaption>Miniatura com um dos falares pesquisados:  <button type="button" data-w="RENGO">rengo</button>.</figcaption></figure><figure class=""><img src="fotos/acervo-01.jpg" alt="Produção coletiva das peças do acervo." loading="lazy"><figcaption>Produção coletiva das peças do acervo.</figcaption></figure><figure class=""><img src="fotos/acervo-02.jpg" alt="Organização e continuidade do trabalho." loading="lazy"><figcaption>Organização e continuidade do trabalho.</figcaption></figure></div><div class="toapp"><div><strong>Da pesquisa à tecnologia</strong><p>A pesquisa dos estudantes serviu de base para a construção deste acervo digital. Em versão beta, o aplicativo permite consultar palavras e significados e vai crescer com novas pesquisas e novas gerações de estudantes.</p></div><a href="#top">Explorar as palavras ↑</a></div></article>
+  <article class="stage s4"><h3><b>04</b>A comunidade fala</h3><p class="sub">História oral ao vivo no Espaço Caiçara</p>
+    <p>No lançamento do aplicativo, durante o Espaço Caiçara, a própria comunidade passa a construir o dicionário. Qualquer pessoa pode gravar a sua pronúncia de um falar caiçara ou registrar uma palavra nova, sempre identificada com nome e lugar. Os alunos percorrem a comunidade e registram a fala de moradores e moradoras como pesquisadores. Cada contribuição passa pela revisão dos professores e entra no dicionário ao lado do verbete do livro. É a atitude historiadora em prática: ouvir com respeito, registrar com cuidado e devolver à comunidade a sua própria memória.</p>
+    <div class="live"><div class="num"><b id="stA">0</b><span>vozes da comunidade gravadas</span></div><div class="num"><b id="stP">0</b><span>palavras novas pesquisadas pelos alunos</span></div>
+    <div class="row lbtn"><button type="button" class="btn pri" data-voz>Ouvir as vozes da comunidade</button><button type="button" class="btn" data-contrib>Gravar a minha voz</button></div></div>
+    <ol class="how"><li><b>Ouvir.</b> O morador grava a própria voz pelo celular, ou o aluno pesquisador pede licença, conversa e registra a fala.</li><li><b>Identificar.</b> Toda gravação e toda palavra levam nome, comunidade e cidade. Nada é anônimo.</li><li><b>Revisar.</b> O professor escuta, confere a autorização e aprova na fila de moderação.</li><li><b>Compartilhar.</b> A voz aparece no verbete. Quem pesquisa ouve primeiro e depois descobre quem falou.</li></ol>
+  </article>
+  <p class="credit">EE Sebastiana Muniz Paiva · Iguape (SP) · Professores Douglas Eduardo de Sousa (História), Raquel Cordeiro (Língua Portuguesa) e Fábio da Silva (Tecnologia).</p>
+</div></section>
+<div class="lb ui" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div><img id="lbImg" alt=""><p id="lbCap"></p></div><button id="lbX">Fechar</button></div>
+
+<style>
+footer{background:var(--sea);color:#cfe3ec;font-size:15px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer a,footer button{color:#fff}
+footer button{background:transparent;border:1px solid #5d8ea5;border-radius:10px;height:44px;padding:0 16px}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<footer class="band ui"><div class="wrap">
+  <div>Verbetes da <i>Enciclopédia Caiçara</i>, vol. 2 – <i>Falares Caiçaras</i>, de Paulo Fortes Filho, organizada por Antonio Carlos Diegues, publicados com autorização. Novas palavras: pesquisa dos alunos da EE Sebastiana Muniz Paiva, Iguape (SP), nas aulas de História do Prof. Douglas Sousa, de Língua Portuguesa da Prof.ª Raquel Cordeiro e de Tecnologia do Prof. Fábio da Silva.</div>
+  <div class="fbtns"><button id="openContrib">Contribua com uma palavra ou voz</button><button id="openProf">Área do professor</button></div>
+</div></footer>
+
+<style>
+.adm{position:fixed;inset:0;z-index:20;background:rgba(5,20,28,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.adm.on{display:flex}
+.panel{background:var(--card);color:var(--ink);width:min(760px,100%);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.panel h3{margin:0 0 6px;font-size:26px}
+.ptop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{height:40px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
+.tabs button[aria-selected=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.fm .w{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit}
+.fm textarea{min-height:110px;resize:vertical}
+@media(max-width:600px){.fm{grid-template-columns:1fr}}
+.msg{min-height:22px;font-size:15px;margin:10px 0 0}
+.msg.err{color:#c0392b}.msg.ok{color:#1e8449}
+.rlist{list-style:none;padding:0;margin:8px 0;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.rlist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
+.rlist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:14px;color:var(--mut);background:var(--sand);padding:10px 12px;border-radius:10px;margin:10px 0}
+</style>
+<div class="adm ui" id="adm" role="dialog" aria-modal="true" aria-labelledby="admT">
+  <div class="panel">
+    <div class="ptop"><h3 id="admT">Contribua com o dicionário</h3><button class="btn" id="closeAdm">Fechar</button></div>
+    <div id="admBody"></div>
+  </div>
+</div>
+
+<style>
+.tag.a{color:light-dark(#1f6f50,#7fd4ad)}.tag.d{color:var(--stud);background:light-dark(#fff3cc,#3a2f05)}
+.dchip{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--sand);font-family:"Alegreya Sans",sans-serif}
+.dchip span{font-size:13px;font-weight:700;color:var(--stud)}.dchip b{font-variant:small-caps;font-size:20px}
+.comps{margin:18px 0 0;padding-top:12px;border-top:1px dashed var(--line)}.comps h4,.voices h4{font-family:"Alegreya Sans",sans-serif;margin:0 0 8px;font-size:17px}
+.comp{margin-bottom:10px}.comp p{margin:0 0 4px}.comp small{color:var(--mut);font-family:"Alegreya Sans",sans-serif}
+.voices{margin-top:16px}.voices:empty{display:none}.vhint,.vload{font-size:14px;color:var(--mut);margin:0 0 10px;font-family:"Alegreya Sans",sans-serif}
+.voice{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-family:"Alegreya Sans",sans-serif}
+.voice .play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--sea);color:#fff;font-size:18px}
+.voice .vt{display:flex;flex-direction:column;gap:2px;align-items:flex-start}.voice .who{font-size:15px}
+.voice .reveal{all:unset;cursor:pointer;color:var(--book);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.btn.danger{border-color:#c0392b;color:#c0392b}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.lead2{margin:4px 0 12px}
+.rec{border:1px dashed var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.recrow{display:flex;gap:14px;align-items:center}
+.recbtn{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid #c0392b;background:var(--bg);display:grid;place-items:center}
+.recbtn span{width:26px;height:26px;border-radius:50%;background:#c0392b;transition:all .2s}
+.recbtn.on span{border-radius:5px;width:22px;height:22px}.recbtn.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.18)}}
+.rtime{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rec audio,.qi audio{width:100%}
+.upl{font-size:13px;color:var(--mut)}.upl input{display:block;margin-top:4px;font-size:14px}
+.picks{display:flex;flex-direction:column;gap:6px}.picks:empty{display:none}
+.picks button{all:unset;cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.picks button.on{border-color:var(--sea);background:var(--sand)}.picks small{color:var(--mut)}
+.hint{font-size:14px;color:var(--mut);margin:0}
+.alert{background:light-dark(#fff3cc,#3a2f05);border:1px solid var(--sun);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.chk{flex-direction:row!important;gap:10px!important;align-items:flex-start;color:var(--ink)!important;font-size:15px!important}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+details summary{cursor:pointer;font-weight:700;padding:8px 0}
+.qt{margin:18px 0 8px;font-size:17px}.q{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.qi{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.qi p{margin:0}.qi blockquote{margin:0;padding:6px 10px;border-left:3px solid var(--sun);font-style:italic}
+.qh b{font-variant:small-caps;font-size:19px}.qm{font-size:14px;color:var(--mut)}.was{font-size:14px;color:var(--mut)}
+.lbl{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.s4{border:2px solid var(--sun)}
+.live{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--sand);border-radius:14px;padding:16px 18px;margin:6px 0 16px}
+.num{display:flex;flex-direction:column}.num b{font-size:clamp(30px,4vw,40px);line-height:1;color:var(--book)}.num span{font-size:14px;color:var(--mut)}
+.live .lbtn{margin-left:auto}
+.idf{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}.idf legend{font-weight:700;padding:0 6px;font-size:15px}
+.tag.c{color:light-dark(#1f6f50,#7fd4ad)}.tag.v{color:var(--mut)}
+.idtop{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:8px}.btn.sm{height:36px;font-size:14px;padding:0 12px}
+.qcai{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}.rad{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}.rad input{width:20px;height:20px}
+.btn.rec1{border-color:#c0392b;color:#c0392b;font-weight:700}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:h}
+.how li{background:var(--sand);border-radius:12px;padding:12px 14px;font-size:15px}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.how{grid-template-columns:1fr}.live .lbtn{margin-left:0}}
+</style>
+<script type="module">
+// ===== CONFIGURAÇÃO =====
+// 1) Projeto Firebase "Espaco Caicara" (o mesmo do app Escolha sua palavra). Os dados ficam no Firestore.
+const firebaseConfig = {
+  apiKey: "AIzaSyCFGrtScK87GMvAIx5mgbOG24LgupaMBiM",
+  authDomain: "espaco-caicara.firebaseapp.com",
+  projectId: "espaco-caicara",
+  storageBucket: "espaco-caicara.firebasestorage.app",
+  messagingSenderId: "940784430039",
+  appId: "1:940784430039:web:c934f6ca1cbdd1d1ca3992"
+};
+// 2) E-mail de quem aprova e exclui (o mesmo das regras do Firestore).
+const PROFESSORES = ['douglass@prof.educacao.sp.gov.br'];
+// Senha do professor no modo de teste (só vale enquanto o Firebase não estiver configurado).
+const DEMO_PROF = 'caicara2026';
+const MAX_SEG = 60; // duração máxima de cada gravação
+
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const slugify = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CLS = {sf:'substantivo feminino',sm:'substantivo masculino',adj:'adjetivo',v:'verbo',loc:'locução',adv:'advérbio',interj:'interjeição',pron:'pronome',conj:'conjunção',prep:'preposição',num:'numeral','loc adv':'locução adverbial','loc prep':'locução prepositiva'};
+const clsName = c => (c||'').split('/').map(x => CLS[x] || x).join(' / ');
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const RESERVED = new Set(['projeto', 'coleta', 'contribuir', 'professor', 'top']);
+const now = () => new Date().toISOString();
+const fmtDate = iso => { try { return new Date(iso).toLocaleDateString('pt-BR'); } catch { return ''; } };
+
+let base = [], remote = {}, words = [], bySlug = new Map(), view = [], shown = 0, letter = '', src = 'todos', cur = null;
+let role = null, userEmail = '', B = null, stats = {audios: 0, palavras: 0}, pend = {audios: [], sugs: []};
+
+// =====================================================================
+// BACKEND: Firebase (produção) ou localStorage (modo de teste)
+// =====================================================================
+function localBackend() {
+  const K = 'falares-demo-v2';
+  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } };
+  let db = Object.assign({falares: {}, sugestoes: {}, audios: {}, stats: {audios: 0, palavras: 0}}, load());
+  const subs = {falares: [], stats: [], pend: []};
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(db)); } catch (e) { throw new Error('O navegador não tem mais espaço para guardar gravações de teste.'); } };
+  const emit = () => {
+    subs.falares.forEach(f => f({...db.falares}));
+    subs.stats.forEach(f => f({...db.stats}));
+    subs.pend.forEach(f => f(pendingNow()));
+  };
+  const pendingNow = () => ({
+    audios: Object.entries(db.audios).filter(([, a]) => a.status === 'pendente').map(([id, a]) => ({id, ...a})),
+    sugs: Object.entries(db.sugestoes).filter(([, s]) => s.status === 'pendente').map(([id, s]) => ({id, ...s}))
+  });
+  const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const bump = (id, k, n) => { db.falares[id] = {...(db.falares[id] || {}), [k]: Math.max(0, ((db.falares[id] || {})[k] || 0) + n)}; };
+  return {
+    demo: true,
+    async login(r, email, pw) { if (pw === DEMO_PROF) return {role: 'prof', email: 'professor (teste)'}; throw new Error('senha'); },
+    async logout() {},
+    onFalares(cb) { subs.falares.push(cb); cb({...db.falares}); },
+    onStats(cb) { subs.stats.push(cb); cb({...db.stats}); },
+    onPending(cb) { subs.pend.push(cb); cb(pendingNow()); },
+    async audiosFor(vid) { return Object.entries(db.audios).filter(([, a]) => a.verbeteId === vid && a.status === 'aprovado').map(([id, a]) => ({id, ...a})); },
+    async approvedAudios() { return Object.entries(db.audios).filter(([, a]) => a.status === 'aprovado').map(([id, a]) => ({id, ...a})); },
+    newSugId() { return nid('s'); },
+    async addSug(id, o) { db.sugestoes[id] = {...o, status: 'pendente', criado: now()}; save(); emit(); },
+    async addAudio(o) { db.audios[nid('a')] = {...o, status: 'pendente', criado: now()}; save(); emit(); },
+    async saveWord(id, data) { db.falares[id] = {...(db.falares[id] || {}), ...data, atualizado: now()}; save(); emit(); },
+    async approveAudio(a) { db.audios[a.id].status = 'aprovado'; bump(a.verbeteId, 'nAudios', 1); db.stats.audios++; save(); emit(); },
+    async deleteAudio(a) { const was = db.audios[a.id]?.status === 'aprovado'; delete db.audios[a.id]; if (was) { bump(a.verbeteId, 'nAudios', -1); db.stats.audios = Math.max(0, db.stats.audios - 1); } save(); emit(); },
+    async approveSug(s, data) {
+      if (s.tipo === 'complemento') { const f = db.falares[s.verbeteId] || {}; db.falares[s.verbeteId] = {...f, complementos: [...(f.complementos || []), {texto: data.texto, exemplo: data.exemplo || '', informante: data.informante || '', caicara: data.caicara ?? null, localidade: data.localidade || '', pesquisador: data.pesquisador || '', turma: data.turma || '', data: now()}]}; }
+      else { db.falares['a' + s.id] = {...(db.falares['a' + s.id] || {}), ...data, fonte: 'alunos', criado: s.criado, atualizado: now()}; db.stats.palavras++; }
+      delete db.sugestoes[s.id]; save(); emit();
+    },
+    async rejectSug(s) { delete db.sugestoes[s.id]; save(); emit(); },
+    async deleteWord(id) { const w = db.falares[id]; if (w && w.fonte === 'alunos') db.stats.palavras = Math.max(0, db.stats.palavras - 1); db.falares[id] = {...(w || {}), oculto: true}; save(); emit(); },
+    async deleteComplemento(id, i) { const f = db.falares[id]; f.complementos.splice(i, 1); save(); emit(); }
+  };
+}
+
+async function firebaseBackend() {
+  const V = '10.12.2', u = m => `https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
+  const [{initializeApp}, F, A] = await Promise.all([import(u('app')), import(u('firestore')), import(u('auth'))]);
+  const app = initializeApp(firebaseConfig);
+  let db;
+  try { db = F.initializeFirestore(app, {localCache: F.persistentLocalCache({tabManager: F.persistentMultipleTabManager()})}); }
+  catch { db = F.getFirestore(app); }
+  const auth = A.getAuth(app);
+  const C = n => F.collection(db, n), D = (n, id) => F.doc(db, n, id);
+  const pendSubs = []; let pendUnsub = [];
+  const snapList = s => s.docs.map(d => ({id: d.id, ...d.data()}));
+  const api = {
+    demo: false,
+    async login(r, email, pw) {
+      if (auth.currentUser?.isAnonymous) await A.signOut(auth);
+      const cred = await A.signInWithEmailAndPassword(auth, email, pw);
+      const e = (cred.user.email || '').toLowerCase();
+      const isProf = PROFESSORES.map(x => x.toLowerCase()).includes(e);
+      if (!isProf) { await A.signOut(auth); throw new Error('naoprof'); }
+      return {role: 'prof', email: e};
+    },
+    async logout() { await A.signOut(auth); },
+    onFalares(cb) { F.onSnapshot(C('falares'), s => { const o = {}; s.forEach(d => o[d.id] = d.data()); cb(o); }, e => console.warn(e)); },
+    onStats(cb) { F.onSnapshot(D('stats', 'geral'), s => cb(s.exists() ? s.data() : {}), e => console.warn(e)); },
+    onPending(cb) {
+      pendUnsub.forEach(f => f()); pendUnsub = [];
+      const st = {audios: [], sugs: []};
+      pendUnsub.push(F.onSnapshot(F.query(C('audios'), F.where('status', '==', 'pendente')), s => { st.audios = snapList(s); cb({...st}); }, e => console.warn(e)));
+      pendUnsub.push(F.onSnapshot(F.query(C('sugestoes'), F.where('status', '==', 'pendente')), s => { st.sugs = snapList(s); cb({...st}); }, e => console.warn(e)));
+    },
+    stopPending() { pendUnsub.forEach(f => f()); pendUnsub = []; },
+    async audiosFor(vid) { return snapList(await F.getDocs(F.query(C('audios'), F.where('verbeteId', '==', vid), F.where('status', '==', 'aprovado')))); },
+    async approvedAudios() { return snapList(await F.getDocs(F.query(C('audios'), F.where('status', '==', 'aprovado')))); },
+    newSugId() { return F.doc(C('sugestoes')).id; },
+    async ensure() { if (!auth.currentUser) await A.signInAnonymously(auth); },
+    async addSug(id, o) { await api.ensure(); await F.setDoc(D('sugestoes', id), {...o, status: 'pendente', criado: now()}); },
+    async addAudio(o) { await api.ensure(); await F.addDoc(C('audios'), {...o, status: 'pendente', criado: now()}); },
+    async saveWord(id, data) { await F.setDoc(D('falares', id), {...data, atualizado: now()}, {merge: true}); },
+    async approveAudio(a) {
+      const b = F.writeBatch(db);
+      b.update(D('audios', a.id), {status: 'aprovado'});
+      b.set(D('falares', a.verbeteId), {nAudios: F.increment(1)}, {merge: true});
+      b.set(D('stats', 'geral'), {audios: F.increment(1)}, {merge: true});
+      await b.commit();
+    },
+    async deleteAudio(a) {
+      const b = F.writeBatch(db);
+      b.delete(D('audios', a.id));
+      if (a.status === 'aprovado') { b.set(D('falares', a.verbeteId), {nAudios: F.increment(-1)}, {merge: true}); b.set(D('stats', 'geral'), {audios: F.increment(-1)}, {merge: true}); }
+      await b.commit();
+    },
+    async approveSug(s, data) {
+      const b = F.writeBatch(db);
+      if (s.tipo === 'complemento') b.set(D('falares', s.verbeteId), {complementos: F.arrayUnion({texto: data.texto, exemplo: data.exemplo || '', informante: data.informante || '', caicara: data.caicara ?? null, localidade: data.localidade || '', pesquisador: data.pesquisador || '', turma: data.turma || '', data: now()})}, {merge: true});
+      else { b.set(D('falares', 'a' + s.id), {...data, fonte: 'alunos', criado: s.criado || now(), atualizado: now()}, {merge: true}); b.set(D('stats', 'geral'), {palavras: F.increment(1)}, {merge: true}); }
+      b.delete(D('sugestoes', s.id));
+      await b.commit();
+    },
+    async rejectSug(s) { await F.deleteDoc(D('sugestoes', s.id)); },
+    async deleteWord(id) {
+      const b = F.writeBatch(db);
+      b.set(D('falares', id), {oculto: true, atualizado: now()}, {merge: true});
+      if (remote[id]?.fonte === 'alunos' && !remote[id]?.oculto) b.set(D('stats', 'geral'), {palavras: F.increment(-1)}, {merge: true});
+      await b.commit();
+    },
+    async deleteComplemento(id, i) { const list = [...(remote[id]?.complementos || [])]; list.splice(i, 1); await F.setDoc(D('falares', id), {complementos: list}, {merge: true}); }
+  };
+  A.onAuthStateChanged(auth, u2 => {
+    const e = (u2?.email || '').toLowerCase();
+    const isProf = !!u2 && !u2.isAnonymous && PROFESSORES.map(x => x.toLowerCase()).includes(e);
+    if (isProf === (role === 'prof')) return;
+    role = isProf ? 'prof' : null; userEmail = isProf ? e : ''; afterAuth();
+  });
+  return api;
+}
+
+// =====================================================================
+// DICIONÁRIO PÚBLICO
+// =====================================================================
+function merge() {
+  const map = new Map();
+  for (const b of base) map.set(b.id, {id: b.id, palavra: b.p, classe: b.c, definicao: b.d, fonte: 'livro', foto: b.f, pagina: b.pg, oculto: !!b.o});
+  for (const [id, r] of Object.entries(remote)) {
+    const o = map.get(id) || {id, fonte: 'alunos'};
+    map.set(id, {...o, ...r, id});
+  }
+  words = [...map.values()].filter(w => !w.oculto && w.palavra).sort((a, b) => fold(a.palavra).localeCompare(fold(b.palavra)));
+  bySlug = new Map();
+  for (const w of words) {
+    w._k = fold(w.palavra); w._d = fold(w.definicao);
+    let s = slugify(w.palavra) || w.id.toLowerCase(), n = 2;
+    if (RESERVED.has(s)) s += '-palavra';
+    while (bySlug.has(s)) s = slugify(w.palavra) + '-' + n++;
+    w.slug = s; bySlug.set(s, w);
+  }
+  renderAbc(); filter(true);
+  if (cur) { const w = words.find(x => x.id === cur.id); if (w) showCard(w, false, cur._daily); }
+  else route();
+}
+
+function splitEx(d) {
+  const m = String(d || '').match(/\bEx[.:]?\s*[“"]([^”"]+)[”"]/);
+  return m ? {def: d.replace(m[0], '').replace(/\s+([.,;])/g, '$1').replace(/\.\s*\.$/, '.').trim(), ex: m[1]} : {def: d, ex: ''};
+}
+
+function renderAbc() {
+  const has = new Set(words.map(w => w._k[0]?.toUpperCase()));
+  $('#abc').innerHTML = `<button aria-pressed="${!letter}" data-l="">Todas</button>` +
+    LETTERS.map(l => `<button data-l="${l}" aria-pressed="${letter === l}" ${has.has(l) ? '' : 'disabled'}>${l}</button>`).join('') +
+    `<span class="filt">${[['todos','Todas as fontes'],['livro','Livro'],['alunos','Pesquisa dos alunos'],['audio','Com áudio']].map(([k,t]) => `<button data-s="${k}" aria-pressed="${src === k}">${t}</button>`).join('')}</span>`;
+}
+
+function filter(keep) {
+  const q = fold($('#q').value.trim()), all = $('#where').value === 'all';
+  view = words.filter(w => (src === 'todos' || (src === 'audio' ? w.nAudios > 0 : w.fonte === src)) &&
+    (q ? (w._k.includes(q) || (all && w._d.includes(q))) : (!letter || w._k.startsWith(letter.toLowerCase()))));
+  if (q) view.sort((a, b) => (b._k.startsWith(q) - a._k.startsWith(q)) || a._k.localeCompare(b._k));
+  const keepN = keep ? Math.max(shown, 120) : 120;
+  shown = 0; $('#list').innerHTML = ''; page(keepN);
+  $('#count').textContent = `${view.length.toLocaleString('pt-BR')} ${view.length === 1 ? 'palavra' : 'palavras'}` + (q ? ` para “${$('#q').value.trim()}”` : letter ? ` com a letra ${letter}` : src === 'audio' ? ' com a voz da comunidade' : ' no dicionário');
+  if (!view.length) $('#list').innerHTML = `<li class="empty">${src === 'audio' ? 'As gravações da comunidade vão aparecer aqui assim que forem aprovadas.' : 'Nenhuma palavra encontrada. Tente procurar também no significado.'}</li>`;
+}
+
+function page(n = 120) {
+  const part = view.slice(shown, shown + n); shown += part.length;
+  $('#list').insertAdjacentHTML('beforeend', part.map(w => `<li><button data-id="${esc(w.id)}" aria-current="${cur && cur.id === w.id}"><span class="hw">${esc(w.palavra.toLowerCase())}</span><span class="cl">${esc(w.classe)}</span>${w.fonte === 'alunos' ? '<span class="tag s">alunos</span>' : ''}${w.nAudios > 0 ? `<span class="tag a">♪ ouvir${w.nAudios > 1 ? ' · ' + w.nAudios : ''}</span>` : ''}<span class="sn">${esc(splitEx(w.definicao).def)}</span></button></li>`).join(''));
+  $('#more').hidden = shown >= view.length;
+}
+
+function dailyWord() {
+  const pool = words.filter(w => w.fonte === 'livro' && (w.definicao || '').length > 60);
+  if (!pool.length) return words[0];
+  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  return pool[(day * 7919) % pool.length];
+}
+
+const appUrl = w => location.href.split('#')[0] + '#' + w.slug;
+function shareText(w) {
+  return `Você sabe o que significa *${w.palavra.toLowerCase()}* no falar caiçara? 🎻\n\n` +
+    `Essa palavra está no *Falares Caiçaras*, dicionário construído pelos alunos da EE Sebastiana Muniz Paiva (Iguape-SP) a partir da Enciclopédia Caiçara e da escuta da comunidade. Cada palavra guarda um pedaço da memória do nosso litoral.\n\n` +
+    `Descubra o significado${w.nAudios > 0 ? ' e ouça a voz de quem fala caiçara' : ''}: ${appUrl(w)}`;
+}
+
+function showCard(w, focus = true, daily = false) {
+  cur = w; w._daily = daily;
+  const {def, ex} = splitEx(w.definicao);
+  const extra = [['Exemplo', w.exemplo], ['Variações', w.variacoes], ['Localidade', w.localidade], ['Informante', w.informante ? w.informante + (w.caicara === true ? ' (caiçara)' : w.caicara === false ? ' (visitante)' : '') : ''], ['Pesquisa', w.pesquisador], ['Turma', w.turma]].filter(x => x[1]);
+  const comps = w.complementos || [];
+  $('#card').innerHTML = `<button class="btn back" id="back">← Voltar à lista</button>
+    ${daily ? '<span class="tag d" style="margin:0 6px 0 0">Palavra do dia</span>' : ''}<span class="tag ${w.fonte === 'alunos' ? 's' : 'b'}" style="margin:0">${w.fonte === 'alunos' ? 'Pesquisa dos alunos' : 'Enciclopédia Caiçara'}</span>
+    <h2>${esc(w.palavra.toLowerCase())}</h2>
+    <div class="meta">${esc(clsName(w.classe))}</div>
+    <p class="def">${esc(def)}</p>
+    ${ex ? `<blockquote>“${esc(ex)}”</blockquote>` : ''}
+    ${extra.length ? `<dl>${extra.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+    ${comps.length ? `<div class="comps"><h4>A comunidade também diz</h4>${comps.map(c => `<div class="comp"><p>${esc(c.texto)}</p>${c.exemplo ? `<blockquote>“${esc(c.exemplo)}”</blockquote>` : ''}<small>${esc([c.informante && 'Informante: ' + c.informante + (c.caicara === true ? ' (caiçara)' : ''), c.localidade, c.pesquisador && 'Pesquisa: ' + c.pesquisador].filter(Boolean).join(' · '))}</small></div>`).join('')}</div>` : ''}
+    <div class="voices" id="voices">${w.nAudios > 0 || B?.demo ? '<p class="vload">Carregando as vozes…</p>' : ''}</div>
+    <div class="cite">${w.fonte === 'alunos' ? 'Fonte: pesquisa dos alunos da EE Sebastiana Muniz Paiva, Iguape (SP).' : 'Fonte: FORTES FILHO, Paulo. <i>Falares caiçaras</i>. In: DIEGUES, Antonio Carlos (org.). <i>Enciclopédia Caiçara</i>, v. 2. São Paulo: Hucitec; NUPAUB-CEC/USP' + (w.pagina ? `, p. ${esc(w.pagina)}.` : '.')}</div>
+    <div class="acts">
+      <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(shareText(w))}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+      <button class="btn" id="copyLink">Copiar link</button>
+      <button class="btn" id="rand">Outra palavra ao acaso</button>
+      <button class="btn rec1" id="recThis">● Gravar minha pronúncia</button>
+      ${role === 'prof' ? `<button class="btn pri" id="editCur">Editar</button>` : ''}
+    </div><p class="msg" id="cmsg"></p>`;
+  document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-current', b.dataset.id === w.id));
+  $('#main').classList.add('detail');
+  if (!daily) { try { history.replaceState(null, '', '#' + w.slug); } catch {} }
+  if (focus && innerWidth <= 860) scrollTo({top: $('#main').offsetTop - 60});
+  loadVoices(w);
+}
+
+async function loadVoices(w) {
+  const box = $('#voices'); if (!box || !B || !(w.nAudios > 0 || B.demo)) return;
+  let list = [];
+  try { list = await B.audiosFor(w.id); } catch (e) { console.warn(e); }
+  if (cur !== w) return;
+  if (!list.length) { box.innerHTML = ''; return; }
+  list.sort((a, b) => String(a.criado).localeCompare(String(b.criado)));
+  box.innerHTML = `<h4>Ouça quem fala caiçara</h4><p class="vhint">Escute primeiro e tente adivinhar de onde vem a voz. Depois descubra quem falou.</p>` +
+    list.map((a, i) => `<div class="voice" data-i="${i}"><audio preload="none" src="${esc(a.audio)}"></audio>
+      <button class="play" aria-label="Ouvir a voz ${i + 1}">▶</button><div class="vt"><b>Voz ${i + 1} ${a.caicara === true ? '<span class="tag c">voz caiçara</span>' : a.caicara === false ? '<span class="tag v">visitante que contribuiu</span>' : ''}</b><span class="who" hidden>${esc(a.nome)} · ${esc(a.cidade)}${a.aluno ? ` <small>(registro do aluno pesquisador ${esc(a.aluno)})</small>` : ''}</span>
+      <button class="reveal">Descobrir quem falou</button></div></div>`).join('');
+  box.querySelectorAll('.voice').forEach(v => {
+    const au = v.querySelector('audio'), pb = v.querySelector('.play');
+    const reveal = () => { v.querySelector('.who').hidden = false; v.querySelector('.reveal').hidden = true; };
+    pb.addEventListener('click', () => { box.querySelectorAll('audio').forEach(o => { if (o !== au) o.pause(); }); au.paused ? au.play().catch(() => {}) : au.pause(); });
+    au.addEventListener('play', () => pb.textContent = '❚❚'); au.addEventListener('pause', () => pb.textContent = '▶');
+    au.addEventListener('ended', () => { pb.textContent = '▶'; reveal(); });
+    v.querySelector('.reveal').addEventListener('click', reveal);
+  });
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'coleta' || h === 'contribuir') { openAdm('contrib'); return; }
+  if (h === 'professor') { openAdm('prof'); return; }
+  const w = h && bySlug.get(h);
+  if (w) { showCard(w, false); setTimeout(() => scrollTo({top: $('#main').offsetTop - 70}), 50); return; }
+  if (!cur && words.length && h !== 'projeto') { const d = dailyWord(); if (innerWidth > 860) showCard(d, false, true); else renderDailyChip(d); }
+}
+function renderDailyChip(d) {
+  if ($('#daily')) return;
+  $('#count').insertAdjacentHTML('beforebegin', `<button class="dchip" id="daily" data-id="${esc(d.id)}"><span>Palavra do dia</span><b>${esc(d.palavra.toLowerCase())}</b></button>`);
+}
+
+// ===== eventos públicos =====
+$('#fSearch').addEventListener('submit', e => { e.preventDefault(); filter(); });
+$('#q').addEventListener('input', () => { letter = ''; renderAbc(); filter(); });
+$('#where').addEventListener('change', () => filter());
+$('#abc').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) src = b.dataset.s; else { letter = b.dataset.l; $('#q').value = ''; }
+  renderAbc(); filter();
+});
+$('#main').addEventListener('click', e => {
+  const d = e.target.closest('#daily'); if (d) { showCard(words.find(w => w.id === d.dataset.id), true, true); return; }
+  const b = e.target.closest('#list button[data-id]'); if (b) showCard(words.find(w => w.id === b.dataset.id));
+});
+$('#more').addEventListener('click', () => page());
+$('#card').addEventListener('click', async e => {
+  const t = e.target;
+  if (t.id === 'back') { $('#main').classList.remove('detail'); return; }
+  if (t.id === 'rand') showCard(words[Math.floor(Math.random() * words.length)]);
+  if (t.id === 'editCur') { openAdm('prof'); profTab('edit', cur); }
+  if (t.id === 'recThis') { aTab = 'rec'; openAdm('contrib'); contribTab('rec', cur); }
+  if (t.id === 'copyLink') {
+    try { await navigator.clipboard.writeText(appUrl(cur)); $('#cmsg').className = 'msg ok'; $('#cmsg').textContent = 'Link copiado! É só colar onde quiser.'; }
+    catch { $('#cmsg').className = 'msg'; $('#cmsg').textContent = appUrl(cur); }
+  }
+});
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (cur && h === cur.slug) return; route(); });
+
+// =====================================================================
+// GRAVADOR (microfone ou arquivo de áudio)
+// =====================================================================
+function recorderHTML() {
+  return `<div class="rec" id="rec">
+    <div class="recrow"><button type="button" class="recbtn" id="recBtn" aria-label="Gravar"><span></span></button>
+    <div><b id="recState">Toque no botão para gravar</b><div class="rtime" id="recTime">0:00 / ${Math.floor(MAX_SEG / 60)}:${String(MAX_SEG % 60).padStart(2, '0')}</div></div></div>
+    <audio id="recPrev" controls hidden></audio>
+    <label class="upl">ou envie um arquivo de áudio gravado no celular <input type="file" id="recFile" accept="audio/*"></label>
+  </div>`;
+}
+function bindRecorder(onReady) {
+  let mr = null, stream = null, chunks = [], t0 = 0, tick = null, data = null;
+  const btn = $('#recBtn'), st = $('#recState'), tm = $('#recTime'), prev = $('#recPrev');
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const setData = (url, mime) => {
+    if (url.length > 950000) { st.textContent = 'O áudio ficou grande demais. Grave de novo, mais curto (até 1 minuto).'; data = null; onReady(null); return; }
+    data = {audio: url, mime}; prev.src = url; prev.hidden = false; st.textContent = 'Gravação pronta. Ouça antes de enviar.'; onReady(data);
+  };
+  const stop = () => { if (mr && mr.state !== 'inactive') mr.stop(); };
+  btn.addEventListener('click', async () => {
+    if (mr && mr.state === 'recording') { stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { st.textContent = 'Este navegador não grava áudio. Use a opção de enviar um arquivo.'; return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+    catch { st.textContent = 'Não foi possível usar o microfone. Libere a permissão ou envie um arquivo.'; return; }
+    const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported?.(t)) || '';
+    try { mr = new MediaRecorder(stream, mime ? {mimeType: mime, audioBitsPerSecond: 32000} : {}); } catch { mr = new MediaRecorder(stream); }
+    chunks = []; mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+    mr.onstop = () => {
+      clearInterval(tick); stream.getTracks().forEach(t => t.stop()); btn.classList.remove('on');
+      const blob = new Blob(chunks, {type: mr.mimeType || 'audio/webm'});
+      const fr = new FileReader(); fr.onload = () => setData(fr.result, blob.type); fr.readAsDataURL(blob);
+    };
+    mr.start(250); t0 = Date.now(); btn.classList.add('on'); st.textContent = 'Gravando… toque de novo para parar'; prev.hidden = true; onReady(null);
+    tick = setInterval(() => { const s = (Date.now() - t0) / 1000; tm.textContent = `${fmt(s)} / ${fmt(MAX_SEG)}`; if (s >= MAX_SEG) stop(); }, 250);
+  });
+  $('#recFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 700000) { st.textContent = 'Arquivo grande demais (máx. 700 KB, cerca de 1 minuto).'; return; }
+    const fr = new FileReader(); fr.onload = () => setData(fr.result, f.type); fr.readAsDataURL(f);
+  });
+  return {reset() { data = null; prev.hidden = true; prev.removeAttribute('src'); st.textContent = 'Toque no botão para gravar'; tm.textContent = `0:00 / ${fmt(MAX_SEG)}`; $('#recFile').value = ''; onReady(null); }};
+}
+
+// =====================================================================
+// PAINEL (alunos e professores)
+// =====================================================================
+let wanted = 'contrib', aTab = 'rec', pTab = 'fila';
+const mem = { get(k) { try { return localStorage.getItem('falares-' + k) || ''; } catch { return ''; } }, set(k, v) { try { localStorage.setItem('falares-' + k, v); } catch {} } };
+function openAdm(r) { wanted = r || wanted; $('#adm').classList.add('on'); renderAdm(); }
+function closeAdm() { $('#adm').classList.remove('on'); if (['#coleta', '#professor', '#contribuir'].includes(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch {} } }
+$('#openContrib').addEventListener('click', () => openAdm('contrib'));
+$('#openProf').addEventListener('click', () => openAdm('prof'));
+$('#closeAdm').addEventListener('click', closeAdm);
+$('#adm').addEventListener('click', e => { if (e.target.id === 'adm') closeAdm(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAdm(); });
+function afterAuth() {
+  if (role === 'prof' && B) B.onPending(p => { pend = p; if ($('#adm').classList.contains('on') && wanted === 'prof' && pTab === 'fila') profTab('fila'); updateBadge(); });
+  if ($('#adm').classList.contains('on')) renderAdm();
+  if (cur) showCard(cur, false, cur._daily);
+}
+function updateBadge() { const n = pend.audios.length + pend.sugs.length; const b = document.querySelector('[data-t="fila"]'); if (b) b.textContent = `Fila de aprovação${n ? ` (${n})` : ''}`; }
+
+function renderAdm() {
+  const X = $('#admBody');
+  const demoNote = B?.demo ? `<p class="note">Modo de teste: o Firebase ainda não foi configurado e tudo fica salvo só neste navegador.${wanted === 'prof' ? ` Senha do professor: <b>${DEMO_PROF}</b>.` : ''}</p>` : '';
+  if (wanted === 'contrib') {
+    $('#admT').textContent = 'Contribua com o dicionário';
+    X.innerHTML = `${demoNote}<p class="lead2">Grave a sua pronúncia de um falar caiçara ou registre uma palavra que ainda não está aqui. Toda contribuição é identificada e passa pela revisão dos professores antes de entrar no aplicativo.</p>
+      <div class="tabs" role="tablist">${[['rec', 'Gravar pronúncia'], ['new', 'Nova palavra']].map(([k, t]) => `<button role="tab" data-t="${k}" aria-selected="${aTab === k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;
+    X.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) contribTab(b.dataset.t); });
+    contribTab(aTab);
+    return;
+  }
+  $('#admT').textContent = 'Área do professor';
+  if (role !== 'prof') {
+    X.innerHTML = `${demoNote}<p class="lead2">Entre com o seu e-mail e senha de professor para aprovar as contribuições.</p>
+      <form class="fm" id="login">
+        ${!B?.demo ? `<label class="w">E-mail<input id="em" type="email" required autocomplete="username"></label>` : ''}
+        <label class="w">Senha<input id="pw" type="password" required autocomplete="current-password"></label>
+        <div class="w"><button class="btn pri">Entrar</button></div>
+      </form><p class="msg" id="lmsg"></p>`;
+    $('#login').addEventListener('submit', async e => {
+      e.preventDefault(); $('#lmsg').className = 'msg'; $('#lmsg').textContent = 'Entrando…';
+      try { const r = await B.login('prof', $('#em')?.value, $('#pw').value); role = r.role; userEmail = r.email; afterAuth(); }
+      catch (err) { $('#lmsg').className = 'msg err'; $('#lmsg').textContent = err.message === 'naoprof' ? 'Este e-mail não está na lista de professores.' : 'E-mail ou senha incorretos.'; }
+    });
+    return;
+  }
+  const tabs = [['fila', 'Fila de aprovação'], ['rec', 'Gravar pronúncia'], ['new', 'Nova palavra'], ['edit', 'Editar ou corrigir'], ['pub', 'Publicados']];
+  X.innerHTML = `${demoNote}<div class="ptop"><span class="note" style="margin:0">Conectado: ${esc(userEmail)}</span><button class="btn" id="logout">Sair</button></div>
+    <div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button role="tab" data-t="${k}" aria-selected="${pTab === k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;
+  $('#logout').addEventListener('click', async () => { await B.logout(); B.stopPending?.(); role = null; userEmail = ''; renderAdm(); if (cur) showCard(cur, false, cur._daily); });
+  X.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) profTab(b.dataset.t); });
+  profTab(pTab);
+  updateBadge();
+}
+const selTab = t => document.querySelectorAll('#admBody [data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+
+// ----- identificação obrigatória (nada anônimo) -----
+function idFields(kind) {
+  const isA = mem.get('ehaluno') === '1';
+  const keep = !isA;
+  const cai = keep ? mem.get('caicara') : '';
+  const nomeLbl = kind === 'rec' ? 'Nome de quem fala na gravação *' : 'Nome de quem conhece a palavra *';
+  return `<fieldset class="w idf"><legend>Identificação (obrigatória)</legend>
+    <div class="idtop"><span class="hint" id="idHint">${keep && mem.get('nome') ? 'Dados da última contribuição preenchidos. Se for outra pessoa, troque.' : ''}</span><button type="button" class="btn sm" id="idClear">Outra pessoa vai ${kind === 'rec' ? 'gravar' : 'enviar'}</button></div>
+    <div class="fm">
+      <label>${nomeLbl}<input id="f_nome" required minlength="2" autocomplete="off" value="${keep ? esc(mem.get('nome')) : ''}" placeholder="ex.: Maria do Rocio"></label>
+      <label>Comunidade e cidade *<input id="f_cidade" required minlength="2" value="${esc(mem.get('cidade'))}" placeholder="ex.: Barra do Ribeira, Iguape"></label>
+      <div class="w qcai" role="radiogroup" aria-label="Quem fala se identifica como caiçara?"><span>Quem fala se identifica como caiçara? *</span>
+        <label class="rad"><input type="radio" name="f_cai" value="sim" required ${cai === 'sim' ? 'checked' : ''}> Sim, sou caiçara</label>
+        <label class="rad"><input type="radio" name="f_cai" value="nao" ${cai === 'nao' ? 'checked' : ''}> Não, sou visitante ou usuário do aplicativo</label></div>
+      <label class="w chk"><input type="checkbox" id="f_ehaluno" ${isA ? 'checked' : ''}> Sou aluno pesquisador do projeto e estou registrando a fala de outra pessoa</label>
+      <div class="w fm alunoBox" ${isA ? '' : 'hidden'}>
+        <label>Nome do aluno pesquisador *<input id="f_aluno" value="${esc(mem.get('aluno'))}"></label>
+        <label>Turma<input id="f_turma" value="${esc(mem.get('turma'))}" placeholder="ex.: 6º ano A"></label>
+      </div>
+    </div></fieldset>`;
+}
+function clearPerson() { $('#f_nome').value = ''; document.querySelectorAll('[name=f_cai]').forEach(r => r.checked = false); const h = $('#idHint'); if (h) h.textContent = ''; $('#f_nome').focus(); }
+function bindId() {
+  const cb = $('#f_ehaluno'), box = document.querySelector('.alunoBox'), al = $('#f_aluno');
+  const sync = () => { box.hidden = !cb.checked; al.required = cb.checked; };
+  cb.addEventListener('change', () => { sync(); if (cb.checked) clearPerson(); });
+  $('#idClear').addEventListener('click', clearPerson);
+  sync();
+}
+function readId() {
+  const nome = $('#f_nome').value.trim(), cidade = $('#f_cidade').value.trim(), ehAluno = $('#f_ehaluno').checked;
+  const cai = document.querySelector('[name=f_cai]:checked')?.value || '';
+  const aluno = ehAluno ? $('#f_aluno').value.trim() : '', turma = ehAluno ? $('#f_turma').value.trim() : '';
+  if (nome.length < 2 || cidade.length < 2 || !cai || (ehAluno && aluno.length < 2)) return null;
+  mem.set('cidade', cidade); mem.set('ehaluno', ehAluno ? '1' : '0');
+  if (ehAluno) { mem.set('aluno', aluno); mem.set('turma', turma); } else { mem.set('nome', nome); mem.set('caicara', cai); }
+  return {nome, cidade, caicara: cai === 'sim', aluno, turma};
+}
+const idErr = () => { $('#fmsg').className = 'msg err'; $('#fmsg').textContent = 'Preencha a identificação: nome, comunidade e cidade, se a pessoa se identifica como caiçara' + ($('#f_ehaluno').checked ? ' e o nome do aluno pesquisador.' : '.'); };
+
+function wordPicker(pre) {
+  return `<label class="w">Palavra *<input id="f_busca" autocomplete="off" placeholder="Digite para procurar no dicionário" value="${pre ? esc(pre.palavra.toLowerCase()) : ''}"></label>
+    <div class="w picks" id="picks"></div><input type="hidden" id="f_vid" value="${pre ? esc(pre.id) : ''}">`;
+}
+function bindPicker(onPick) {
+  const inp = $('#f_busca'), box = $('#picks');
+  const draw = () => {
+    const q = fold(inp.value.trim());
+    if (!q) { box.innerHTML = ''; return; }
+    const hits = words.filter(w => w._k.includes(q)).sort((a, b) => (b._k.startsWith(q) - a._k.startsWith(q)) || a._k.localeCompare(b._k)).slice(0, 6);
+    box.innerHTML = hits.map(w => `<button type="button" data-id="${esc(w.id)}" class="${$('#f_vid').value === w.id ? 'on' : ''}"><b>${esc(w.palavra.toLowerCase())}</b> <small>${esc(splitEx(w.definicao).def.slice(0, 70))}…</small></button>`).join('') ||
+      `<p class="hint">Não encontramos “${esc(inp.value)}”. Se é uma palavra nova, use a aba <b>Nova palavra</b>.</p>`;
+  };
+  inp.addEventListener('input', () => { $('#f_vid').value = ''; draw(); onPick(null); });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const w = words.find(x => x.id === b.dataset.id); $('#f_vid').value = w.id; inp.value = w.palavra.toLowerCase(); draw(); onPick(w); });
+  draw();
+}
+
+// ----- CONTRIBUIR: aberto a qualquer pessoa, sempre identificado -----
+function contribTab(t, pre) {
+  if (wanted === 'prof') pTab = t; else aTab = t;
+  selTab(t);
+  const T = $('#tabBody'); if (!T) return;
+  if (t === 'rec') {
+    T.innerHTML = `<form class="fm" id="rf">${wordPicker(pre)}
+      <div class="w">${recorderHTML()}</div>
+      ${idFields('rec')}
+      <label class="w chk"><input type="checkbox" id="f_ok" required> Autorizo (ou a pessoa gravada autorizou) a publicação desta voz, com nome e lugar, no aplicativo Falares Caiçaras.</label>
+      <div class="w"><button class="btn pri" id="rsend" disabled>Enviar para aprovação</button></div></form><p class="msg" id="fmsg"></p>`;
+    let audio = null, word = pre || null;
+    const ok = () => { $('#rsend').disabled = !(audio && word); };
+    bindPicker(w => { word = w; ok(); }); bindId();
+    const rec = bindRecorder(d => { audio = d; ok(); });
+    $('#rf').addEventListener('submit', async e => {
+      e.preventDefault(); if (!audio || !word) return;
+      const id = readId(); if (!id) { idErr(); return; }
+      const o = {verbeteId: word.id, palavra: word.palavra, ...id, audio: audio.audio, mime: audio.mime || '', autorizado: true};
+      $('#rsend').disabled = true; $('#fmsg').className = 'msg'; $('#fmsg').textContent = 'Enviando…';
+      try { await B.addAudio(o); $('#fmsg').className = 'msg ok'; $('#fmsg').textContent = `Obrigado! A voz de ${o.nome} foi enviada e aparece no aplicativo assim que os professores aprovarem.${navigator.onLine === false ? ' Você está sem internet: o envio será concluído quando a conexão voltar (mantenha o app aberto).' : ''}`; rec.reset(); if (id.aluno) clearPerson(); $('#f_ok').checked = false; }
+      catch (err) { $('#fmsg').className = 'msg err'; $('#fmsg').textContent = 'Não foi possível enviar. ' + (err.message || ''); $('#rsend').disabled = false; }
+    });
+    return;
+  }
+  if (t === 'new') {
+    T.innerHTML = `<p class="note">Conhece um falar caiçara que não está no dicionário? Registre aqui. Se a palavra já existir, o que você escrever vai como complemento do significado.</p>
+      <form class="fm" id="nf">
+      <label class="w">Palavra ou expressão *<input id="f_palavra" required autocomplete="off"></label>
+      <div class="w" id="dupBox"></div>
+      <label class="w">Significado *<textarea id="f_definicao" required></textarea></label>
+      <label class="w">Exemplo de uso (uma frase como as pessoas falam)<input id="f_exemplo"></label>
+      <label class="w">Classe (se souber)<select id="f_classe"><option value="">não sei</option>${Object.entries(CLS).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join('')}</select></label>
+      ${idFields('new')}
+      <details class="w" id="nfrec"><summary>Gravar a pronúncia também (opcional)</summary>${recorderHTML()}
+        <label class="chk"><input type="checkbox" id="f_ok"> Autorizo (ou a pessoa gravada autorizou) a publicação desta voz, com nome e lugar.</label></details>
+      <div class="w"><button class="btn pri">Enviar para aprovação</button></div></form><p class="msg" id="fmsg"></p>`;
+    let audio = null, dup = null;
+    bindId();
+    const rec = bindRecorder(d => { audio = d; });
+    $('#f_palavra').addEventListener('input', () => {
+      const k = fold($('#f_palavra').value.trim()); dup = k ? words.find(w => w._k === k) : null;
+      $('#dupBox').innerHTML = dup ? `<div class="alert"><b>“${esc(dup.palavra.toLowerCase())}” já está no dicionário:</b> ${esc(splitEx(dup.definicao).def)}<br>O que você escrever abaixo vai como <b>complemento do significado</b>, identificado com o seu nome e lugar.</div>` : '';
+    });
+    $('#nf').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = readId(); if (!id) { idErr(); return; }
+      if (audio && !$('#f_ok').checked) { $('#fmsg').className = 'msg err'; $('#fmsg').textContent = 'Marque a autorização de publicação da voz antes de enviar o áudio.'; return; }
+      const g = k => $('#f_' + k).value.trim();
+      const sid = B.newSugId();
+      const who = {informante: id.nome, localidade: id.cidade, caicara: id.caicara, pesquisador: id.aluno, turma: id.turma};
+      const o = dup
+        ? {tipo: 'complemento', verbeteId: dup.id, palavra: dup.palavra, texto: g('definicao'), exemplo: g('exemplo'), ...who}
+        : {tipo: 'verbete', palavra: g('palavra').toUpperCase(), classe: $('#f_classe').value, definicao: g('definicao'), exemplo: g('exemplo'), ...who};
+      $('#fmsg').className = 'msg'; $('#fmsg').textContent = 'Enviando…';
+      try {
+        await B.addSug(sid, o);
+        if (audio) await B.addAudio({verbeteId: dup ? dup.id : 'a' + sid, palavra: o.palavra, ...id, audio: audio.audio, mime: audio.mime || '', autorizado: true});
+        $('#fmsg').className = 'msg ok'; $('#fmsg').textContent = dup ? 'Obrigado! O complemento aparece na ficha da palavra depois da aprovação dos professores.' : 'Obrigado! A palavra entra no dicionário depois da aprovação dos professores.';
+        ['palavra', 'definicao', 'exemplo'].forEach(k => $('#f_' + k).value = ''); $('#dupBox').innerHTML = ''; dup = null; rec.reset(); $('#f_ok').checked = false; if (id.aluno) clearPerson();
+      } catch (err) { $('#fmsg').className = 'msg err'; $('#fmsg').textContent = 'Não foi possível enviar. ' + (err.message || ''); }
+    });
+  }
+}
+
+// ----- PROFESSOR -----
+function wordForm(w) {
+  const v = k => esc(w?.[k] || '');
+  const opts = Object.keys(CLS);
+  return `<form class="fm" id="wf">
+    <label>Palavra ou expressão<input id="f_palavra" required value="${v('palavra')}"></label>
+    <label>Classe<select id="f_classe"><option value="">—</option>${opts.map(o => `<option value="${o}" ${w?.classe === o ? 'selected' : ''}>${o} – ${CLS[o]}</option>`).join('')}${w?.classe && !opts.includes(w.classe) ? `<option selected value="${v('classe')}">${v('classe')}</option>` : ''}</select></label>
+    <label class="w">Significado<textarea id="f_definicao" required>${v('definicao')}</textarea></label>
+    <label class="w">Exemplo de uso<input id="f_exemplo" value="${v('exemplo')}"></label>
+    <label>Variações / outras formas<input id="f_variacoes" value="${v('variacoes')}"></label>
+    <label>Localidade<input id="f_localidade" value="${v('localidade')}"></label>
+    <label>Informante<input id="f_informante" value="${v('informante')}"></label>
+    <label>Aluno(s) pesquisador(es)<input id="f_pesquisador" value="${v('pesquisador')}"></label>
+    <label>Turma<input id="f_turma" value="${v('turma')}"></label>
+    <div class="w row"><button class="btn pri">Salvar</button>${w?.id ? `<button type="button" class="btn danger" id="hide">${w.fonte === 'alunos' ? 'Excluir' : 'Ocultar'} esta palavra</button>` : ''}</div>
+  </form><p class="msg" id="fmsg"></p>${w?.foto ? `<p class="note">Foto de origem: WhatsApp Image 2026-12-04 at ${esc(w.foto)}.jpeg${w.pagina ? ` · p. ${esc(w.pagina)}` : ''}</p>` : ''}`;
+}
+const FIELDS = ['palavra', 'classe', 'definicao', 'exemplo', 'variacoes', 'localidade', 'informante', 'pesquisador', 'turma'];
+const readForm = () => { const d = {}; FIELDS.forEach(k => d[k] = $('#f_' + k).value.trim()); d.palavra = d.palavra.toUpperCase(); return d; };
+const flash = (ok, t) => { const m = $('#fmsg'); if (m) { m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = t; } };
+const confirmTwice = (btn, label, fn) => {
+  if (btn.dataset.armed) { fn(); return; }
+  btn.dataset.armed = 1; const old = btn.textContent; btn.textContent = label; btn.classList.add('danger');
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = old; } }, 3500);
+};
+
+function audioRow(a, extra = '') {
+  return `<li class="qi" data-a="${esc(a.id)}"><div class="qh"><b>${esc(a.palavra.toLowerCase())}</b> <span class="tag a">áudio</span>${extra}</div>
+    <audio controls preload="none" src="${esc(a.audio)}"></audio>
+    <div class="qm">${esc(a.nome)} · ${esc(a.cidade)} · ${a.caicara ? 'se identifica como caiçara' : 'não se identifica como caiçara'} — ${a.aluno ? 'gravado pelo aluno ' + esc(a.aluno) + (a.turma ? ' (' + esc(a.turma) + ')' : '') : 'gravou a própria voz'} em ${fmtDate(a.criado)}</div>
+    <div class="row">${a.status === 'pendente' ? '<button class="btn pri" data-act="okA">Aprovar</button>' : ''}<button class="btn" data-act="delA">Excluir áudio</button></div></li>`;
+}
+
+async function profTab(t, w) {
+  pTab = t; selTab(t);
+  const T = $('#tabBody'); if (!T) return;
+  if (t === 'rec') { contribTab('rec', w); return; }
+  if (t === 'fila') {
+    const {audios, sugs} = pend;
+    const novos = sugs.filter(s => s.tipo !== 'complemento'), comps = sugs.filter(s => s.tipo === 'complemento');
+    T.innerHTML = (!audios.length && !sugs.length) ? `<p class="empty">Nada esperando aprovação. As contribuições dos alunos aparecem aqui na hora em que forem enviadas.</p>` :
+      `${audios.length ? `<h4 class="qt">Vozes da comunidade (${audios.length})</h4><ul class="q">${audios.map(a => audioRow(a, (a.verbeteId.startsWith('a') && !words.find(x => x.id === a.verbeteId)) ? ' <span class="tag s">palavra nova ainda na fila</span>' : '')).join('')}</ul>` : ''}
+      ${novos.length ? `<h4 class="qt">Palavras novas (${novos.length})</h4><ul class="q">${novos.map(s => `<li class="qi" data-s="${esc(s.id)}"><div class="qh"><b>${esc(s.palavra.toLowerCase())}</b> <span class="cl">${esc(s.classe)}</span></div><p>${esc(s.definicao)}</p>${s.exemplo ? `<blockquote>“${esc(s.exemplo)}”</blockquote>` : ''}<div class="qm">${esc([s.informante && 'Informante: ' + s.informante + (s.caicara === true ? ' (caiçara)' : s.caicara === false ? ' (visitante)' : ''), s.localidade, (s.pesquisador ? 'Pesquisa: ' + s.pesquisador + (s.turma ? ' (' + s.turma + ')' : '') : 'enviado pela própria pessoa')].filter(Boolean).join(' · '))}</div><div class="row"><button class="btn pri" data-act="okS">Aprovar</button><button class="btn" data-act="edS">Corrigir e aprovar</button><button class="btn" data-act="noS">Recusar</button></div></li>`).join('')}</ul>` : ''}
+      ${comps.length ? `<h4 class="qt">Complementos de significado (${comps.length})</h4><ul class="q">${comps.map(s => { const w0 = words.find(x => x.id === s.verbeteId); return `<li class="qi" data-s="${esc(s.id)}"><div class="qh"><b>${esc(s.palavra.toLowerCase())}</b> <span class="tag s">complemento</span></div><p class="was">No dicionário: ${esc(w0 ? splitEx(w0.definicao).def : '')}</p><p>${esc(s.texto)}</p>${s.exemplo ? `<blockquote>“${esc(s.exemplo)}”</blockquote>` : ''}<div class="qm">${esc([s.informante && 'Informante: ' + s.informante + (s.caicara === true ? ' (caiçara)' : s.caicara === false ? ' (visitante)' : ''), s.localidade, (s.pesquisador ? 'Pesquisa: ' + s.pesquisador + (s.turma ? ' (' + s.turma + ')' : '') : 'enviado pela própria pessoa')].filter(Boolean).join(' · '))}</div><div class="row"><button class="btn pri" data-act="okS">Aprovar</button><button class="btn" data-act="noS">Recusar</button></div></li>`; }).join('')}</ul>` : ''}<p class="msg" id="fmsg"></p>`;
+    T.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
+      const li = b.closest('li'), act = b.dataset.act;
+      const a = li.dataset.a && pend.audios.find(x => x.id === li.dataset.a), s = li.dataset.s && pend.sugs.find(x => x.id === li.dataset.s);
+      try {
+        if (act === 'okA') { b.disabled = true; await B.approveAudio(a); flash(true, 'Voz aprovada e publicada.'); }
+        if (act === 'delA') confirmTwice(b, 'Confirmar exclusão', async () => { await B.deleteAudio(a); flash(true, 'Áudio excluído.'); });
+        if (act === 'okS') { b.disabled = true; await B.approveSug(s, s.tipo === 'complemento' ? s : {palavra: s.palavra, classe: s.classe, definicao: s.definicao, exemplo: s.exemplo, localidade: s.localidade, informante: s.informante, caicara: s.caicara ?? null, pesquisador: s.pesquisador, turma: s.turma}); flash(true, s.tipo === 'complemento' ? 'Complemento publicado na ficha da palavra.' : 'Palavra publicada no dicionário.'); }
+        if (act === 'noS') confirmTwice(b, 'Confirmar recusa', async () => { await B.rejectSug(s); flash(true, 'Contribuição recusada.'); });
+        if (act === 'edS') {
+          T.innerHTML = `<p class="note">Corrija o que for preciso e salve para aprovar.</p>` + wordForm({...s, id: ''});
+          $('#wf').addEventListener('submit', async e => { e.preventDefault(); await B.approveSug(s, readForm()); profTab('fila'); flash(true, 'Palavra corrigida e publicada.'); });
+        }
+      } catch (err) { flash(false, 'Não foi possível concluir: ' + (err.message || err)); b.disabled = false; }
+    }));
+    return;
+  }
+  if (t === 'new' || (t === 'edit' && w)) {
+    T.innerHTML = wordForm(w);
+    $('#wf').addEventListener('submit', async e => {
+      e.preventDefault(); const d = readForm(); if (!d.palavra || !d.definicao) return;
+      const id = w ? w.id : 'a' + B.newSugId();
+      if (!w) { d.fonte = 'alunos'; d.criado = now(); }
+      try { await B.saveWord(id, d); flash(true, w ? 'Alterações salvas.' : 'Palavra cadastrada!'); if (!w) $('#wf').reset(); } catch (err) { flash(false, 'Não foi possível salvar.'); }
+    });
+    $('#hide')?.addEventListener('click', e => confirmTwice(e.target, 'Confirmar', async () => { await B.deleteWord(w.id); flash(true, 'Palavra removida da lista pública.'); }));
+    if (w?.complementos?.length) {
+      T.insertAdjacentHTML('beforeend', `<h4 class="qt">Complementos publicados</h4><ul class="q">${w.complementos.map((c, i) => `<li class="qi"><p>${esc(c.texto)}</p><div class="qm">${esc([c.informante, c.localidade, c.pesquisador].filter(Boolean).join(' · '))}</div><div class="row"><button class="btn" data-ci="${i}">Excluir complemento</button></div></li>`).join('')}</ul>`);
+      T.querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', () => confirmTwice(b, 'Confirmar exclusão', async () => { await B.deleteComplemento(w.id, +b.dataset.ci); profTab('edit', words.find(x => x.id === w.id)); })));
+    }
+    return;
+  }
+  if (t === 'edit') {
+    T.innerHTML = `<label class="fm"><span class="w lbl">Procurar palavra<input id="es" type="search" placeholder="Digite parte da palavra"></span></label><ul class="rlist" id="rl"></ul>`;
+    const draw = () => { const q = fold($('#es').value); $('#rl').innerHTML = words.filter(x => !q || x._k.includes(q)).slice(0, 150).map(x => `<li><span><b>${esc(x.palavra)}</b> – ${esc(x.definicao)}</span><button class="btn" data-e="${esc(x.id)}">Editar</button></li>`).join('') || '<li>Nada encontrado.</li>'; };
+    $('#es').addEventListener('input', draw);
+    $('#rl').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) profTab('edit', words.find(x => x.id === b.dataset.e)); });
+    draw(); return;
+  }
+  if (t === 'pub') {
+    const studentWords = words.filter(x => x.fonte === 'alunos');
+    T.innerHTML = `<p class="note">Aqui ficam as contribuições já aprovadas. Excluir tira do aplicativo na hora.</p>
+      <h4 class="qt">Palavras novas dos alunos (${studentWords.length})</h4>
+      <ul class="rlist">${studentWords.map(x => `<li><span><b>${esc(x.palavra)}</b> – ${esc(x.definicao)}</span><span class="row"><button class="btn" data-e="${esc(x.id)}">Editar</button><button class="btn" data-x="${esc(x.id)}">Excluir</button></span></li>`).join('') || '<li>Nenhuma ainda.</li>'}</ul>
+      <h4 class="qt">Vozes publicadas</h4><ul class="q" id="pubA"><li class="qi">Carregando…</li></ul><p class="msg" id="fmsg"></p>`;
+    T.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => profTab('edit', words.find(x => x.id === b.dataset.e))));
+    T.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => confirmTwice(b, 'Confirmar', async () => { await B.deleteWord(b.dataset.x); profTab('pub'); })));
+    let list = []; try { list = await B.approvedAudios(); } catch (e) { console.warn(e); }
+    if (pTab !== 'pub') return;
+    $('#pubA').innerHTML = list.sort((a, b) => fold(a.palavra).localeCompare(fold(b.palavra))).map(a => audioRow(a)).join('') || '<li class="qi">Nenhuma voz publicada ainda.</li>';
+    $('#pubA').querySelectorAll('[data-act=delA]').forEach(b => b.addEventListener('click', () => confirmTwice(b, 'Confirmar exclusão', async () => { const a = list.find(x => x.id === b.closest('li').dataset.a); await B.deleteAudio(a); profTab('pub'); })));
+  }
+}
+
+// ===== seção do projeto =====
+$('#projeto').addEventListener('click', e => {
+  const w = e.target.closest('[data-w]');
+  if (w) { const hit = words.find(x => x.palavra === w.dataset.w); if (hit) { $('#q').value = ''; letter = ''; renderAbc(); filter(); showCard(hit); scrollTo({top: $('#main').offsetTop - 70, behavior: 'smooth'}); } return; }
+  if (e.target.closest('[data-voz]')) { src = 'audio'; letter = ''; $('#q').value = ''; renderAbc(); filter(); scrollTo({top: $('#main').offsetTop - 70, behavior: 'smooth'}); return; }
+  if (e.target.closest('a[href="#top"]')) { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); setTimeout(() => $('#q').focus(), 400); return; }
+  const im = e.target.closest('figure img');
+  if (im) { $('#lbImg').src = im.src; $('#lbImg').alt = im.alt; $('#lbCap').textContent = im.alt; $('#lb').classList.add('on'); $('#lbX').focus(); }
+});
+const closeLb = () => $('#lb').classList.remove('on');
+$('#lbX').addEventListener('click', closeLb);
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+function renderStats(s) { stats = {audios: Math.max(0, s.audios || 0), palavras: Math.max(0, s.palavras || 0)}; const a = $('#stA'), p = $('#stP'); if (a) a.textContent = stats.audios.toLocaleString('pt-BR'); if (p) p.textContent = stats.palavras.toLocaleString('pt-BR'); }
+
+addEventListener('resize', () => { if (innerWidth > 860 && !cur && view.length) showCard(dailyWord(), false, true); });
+
+// ===== instalar no celular =====
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+
+// ===== início =====
+async function loadBase() {
+  const tm = setTimeout(() => { if (!base.length) $('#count').textContent = 'O dicionário está demorando para carregar… verifique a internet.'; }, 10000);
+  try { const r = await fetch('verbetes.json'); base = await r.json(); } catch (e) { $('#count').textContent = 'Não foi possível carregar o dicionário.'; }
+  clearTimeout(tm);
+}
+(async () => {
+  await loadBase();
+  try { B = firebaseConfig.projectId ? await firebaseBackend() : localBackend(); }
+  catch (e) { console.warn('Firebase indisponível, usando modo de teste', e); B = localBackend(); }
+  let first = true;
+  B.onFalares(r => { remote = r; if (first) { first = false; merge(); } else merge(); });
+  B.onStats(renderStats);
+})();
+}
+</script>
+</body>
+</html>
