@@ -1088,8 +1088,15 @@ async function loadBase() {
   B.onFalares(r => { remote = r; if (first) { first = false; merge(); } else merge(); });
   B.onStats(renderStats);
   B.onVisits(n => { if (n == null) n = VISITAS_INICIO; $('#vNum').textContent = Number(n).toLocaleString('pt-BR'); $('#visits').hidden = false; });
-  let seen = false; try { seen = sessionStorage.getItem('falares-visita') === '1'; sessionStorage.setItem('falares-visita', '1'); } catch {}
-  if (!seen) setTimeout(() => B.countVisit().catch(e => console.warn(e)), 2500);
+  // Conta cada acesso: toda vez que o app é aberto ou recarregado, e também quando
+  // volta para a tela depois de 10 minutos em segundo plano (app instalado no celular/tablet).
+  const visit = () => B.countVisit().catch(e => console.warn(e));
+  setTimeout(visit, 2500);
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000) visit();
+  });
 })();
 }
 </script>
